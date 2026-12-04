@@ -1,5 +1,5 @@
 {
-  "name": "naeroguard-firefox-extention",
+  "name": "naeroguard-chromium-extention",
   "version": "0.0.0",
   "private": true,
   "type": "module",
