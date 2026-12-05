@@ -1,5 +1,40 @@
 {
   "manifest_version": 3,
   "name": "NaeroGuard",
-  "version": "1.0.0"
+  "version": "0.1.0",
+  "description": "Ad and tracker blocking powered by NaeroGuard.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqpz0glXg7/LJxTKoLu0PPfZmpCsgLXAd1Qgs29XWONu0eCEVW5Ce/iJV9+tII2M0AEG3uCtK3LOnaH51Lb/YEQe4NzRYm1RC7cWnNEYjrr9zaiX4bDVZgKY9+13y8SfZ5viJcIZ2F8VOrH6wW5habnpSgejdNRI43Ltg0Q7xNPOxYF6KQgNaXPOoqa/Ov+ltNeHLoVTrI6PE4QoLsFSf3MQ+RgLy7Pwe8aKxwSgB7GLm+94rgCwAuKVMlZJIUhOygnNeIX2WfzXdz5hlcXo3aJAWvv2ev2JCaHzjCaGsut2G7tVOhLo19uLMQz0w8kRXXAtksRnCeidn8WW+YXSXOwIDAQAB",
+  "minimum_chrome_version": "110",
+  "permissions": ["declarativeNetRequest", "storage", "tabs", "nativeMessaging"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "index.html",
+    "default_title": "NaeroGuard",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png",
+    "256": "icons/icon-256.png"
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ng_static",
+        "enabled": true,
+        "path": "rules/dnr_rules.json"
+      }
+    ]
+  }
 }
