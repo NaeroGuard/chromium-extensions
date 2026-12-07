@@ -24,7 +24,8 @@
       chrome.declarativeNetRequest.getEnabledRulesets(),
     ]);
     dynamicCount = dynamic.length;
-    staticEnabled = enabled.includes("ng_static");
+    // Static rulesets are chunked: ng_static_1, ng_static_2, …
+    staticEnabled = enabled.some((id) => id.startsWith("ng_static"));
   }
 
   onMount(async () => {
